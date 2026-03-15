@@ -1,0 +1,66 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Comelit SimpleHome MQTT / Vedo",
+        "description": "Set up your Comelit SimpleHome Hub or Vedo alarm system.",
+        "data": {
+          "device_type": "Device type",
+          "host": "Host",
+          "port": "Port",
+          "username": "Hub username",
+          "password": "Hub password / Vedo PIN",
+          "mqtt_user": "MQTT username",
+          "mqtt_password": "MQTT password",
+          "serial": "Hub serial number",
+          "client": "MQTT client ID",
+          "scan_interval": "Scan interval (seconds)",
+          "binary_sensors": "Expose Vedo zone sensors"
+        }
+      },
+      "hub": {
+        "title": "Configure Comelit SimpleHome Hub",
+        "description": "Enter connection details for your Comelit SimpleHome Hub.",
+        "data": {
+          "host": "Hub host / IP address",
+          "port": "MQTT port",
+          "username": "Hub username",
+          "password": "Hub password",
+          "mqtt_user": "MQTT username",
+          "mqtt_password": "MQTT password",
+          "serial": "Hub serial number",
+          "client": "MQTT client ID",
+          "scan_interval": "Scan interval (seconds)"
+        }
+      },
+      "vedo": {
+        "title": "Configure Comelit Vedo",
+        "description": "Enter connection details for your Comelit Vedo alarm system.",
+        "data": {
+          "host": "Vedo host / IP address",
+          "port": "HTTP port",
+          "password": "Vedo PIN code",
+          "scan_interval": "Scan interval (seconds)",
+          "binary_sensors": "Expose zone motion sensors"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "Please re-enter credentials for {host}.",
+        "data": {
+          "password": "Password / PIN",
+          "mqtt_password": "MQTT password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Please check the host and port.",
+      "invalid_auth": "Invalid authentication. Please check your credentials.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "reauth_successful": "Re-authentication was successful."
+    }
+  }
+}

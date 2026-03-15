@@ -1,4 +1,5 @@
--r requirements.txt
-pytest-homeassistant-custom-component==0.13.236
-pytest-asyncio
-ruff
+paho-mqtt>=1.6.0
+aiohttp>=3.8.0
+homeassistant
+pytest
+pytest-homeassistant-custom-component
