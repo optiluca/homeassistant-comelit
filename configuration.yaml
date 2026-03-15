@@ -1,17 +1,3 @@
-comelit:
-  hub:
-    host: X.X.X.X
-    port: 1883
-    mqtt-user: hsrv-user
-    mqtt-password: sf1nE9bjPc
-    username: comelithub
-    password: xxxxxxxx
-    serial: xxxxxxxxxxxxx
-    client: homeassistant
-    scan_interval: 2
-  vedo:
-    host: X.X.X.X
-    port: 80
-    password: xxxxxx
-    scan_interval: 30
-    binary_sensors: disable
+# This file is no longer used for configuration.
+# Version 2.0+ uses the Home Assistant UI for setup.
+# Go to Settings > Devices & Services > Add Integration > Comelit SimpleHome MQTT

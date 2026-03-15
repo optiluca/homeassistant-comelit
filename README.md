@@ -1,140 +1,90 @@
-# Comelit SimpleHome and Comelit Vedo integration for Home Assistant
+# Comelit SimpleHome MQTT / Vedo
 
-[![GitHub Release](https://img.shields.io/github/release/gicamm/homeassistant-comelit.svg?style=flat-square)](https://github.com/gicamm/homeassistant-comelit/releases)
-[![GitHub Release](https://img.shields.io/github/commit-activity/y/gicamm/homeassistant-comelit.svg?style=flat-square)](https://github.com/gicamm/homeassistant-comelit/commits)
-[![Test Coverage](https://img.shields.io/codecov/c/gh/gicamm/homeassistant-comelit?style=flat-square)](https://app.codecov.io/gh/gicamm/homeassistant-comelit/)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=gicamm_homeassistant-comelit&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gicamm_homeassistant-comelit)
-[![Code Smells](https://sonarcloud.io/api/project_badges/measure?project=gicamm_homeassistant-comelit&metric=code_smells)](https://sonarcloud.io/summary/new_code?id=gicamm_homeassistant-comelit)
-[![Technical Debt](https://sonarcloud.io/api/project_badges/measure?project=gicamm_homeassistant-comelit&metric=sqale_index)](https://sonarcloud.io/summary/new_code?id=gicamm_homeassistant-comelit)
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=gicamm_homeassistant-comelit&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=gicamm_homeassistant-comelit)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=gicamm_homeassistant-comelit&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=gicamm_homeassistant-comelit)
-[![SonarQube Cloud](https://sonarcloud.io/images/project_badges/sonarcloud-light.svg)](https://sonarcloud.io/summary/new_code?id=gicamm_homeassistant-comelit)
-[![License](https://img.shields.io/github/license/gicamm/homeassistant-comelit.svg?style=flat-square)](LICENSE)
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gicamm&repository=homeassistant-comelit&category=integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
 
-Comelit SimpleHome and Comelit Vedo integration lets you connect your Home Assistant instance to Comelit Simple Home and
-Vedo
-systems.
+A Home Assistant custom integration for **Comelit SimpleHome** (via MQTT) and **Comelit Vedo** alarm systems.
 
-For more information, see the [Wiki](https://github.com/gicamm/homeassistant-comelit/wiki).
+This integration supports a different version of the Comelit platform than the [official Comelit integration](https://www.home-assistant.io/integrations/comelit/) shipped with Home Assistant. The official integration communicates with the Serial Bridge via HTTP, while this one connects directly to the SimpleHome Hub via MQTT.
 
-### Installation
+## Features
 
-- Install
-  using [HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=gicamm&repository=homeassistant-comelit&category=integration) (
-  Or copy the contents of `custom_components/comelit/` to `<your config dir>/custom_components/comelit/`.)
-- Add the following to your `<your config dir>/configuration.yaml` file:
+### SimpleHome Hub (MQTT)
+- **Lights** (on/off and dimmable)
+- **Covers** (with position support)
+- **Switches**
+- **Climate** (heating/cooling with temperature control)
+- **Sensors** (temperature, humidity, power consumption/production)
+- **Scenes**
 
-```yaml
-# Comelit Hub/Vedo
-comelit:
-  hub:
-    host: HUB IP ADDRES
-    port: 1883
-    mqtt-user: hsrv-user
-    mqtt-password: sf1nE9bjPc
-    username: 'HUB USER'
-    password: 'HUB PASSWORD'
-    serial: HUB SERIAL
-    client: homeassistant
-    scan_interval: 2
-  vedo:
-    host: VEDO IP ADDRESS
-    port: 80
-    password: 'VEDO PASSWORD'
-    scan_interval: 30
+### Vedo Alarm System (HTTP)
+- **Alarm Control Panel** (arm away, arm night, disarm)
+- **Binary Sensors** (zone motion detection, optional)
 
-```
+## Installation
 
-- Restart Home Assistant
+### HACS (Recommended)
+1. Open HACS in Home Assistant
+2. Go to **Integrations**
+3. Click the three dots menu and select **Custom repositories**
+4. Add `https://github.com/optiluca/homeassistant-comelit` with category **Integration**
+5. Search for "Comelit SimpleHome MQTT" and install
 
-### How to find the hub serial?
+### Manual
+1. Copy the `custom_components/comelit_simplehome_mqtt` folder to your Home Assistant `custom_components/` directory
+2. Restart Home Assistant
 
-#### Comelit app
+## Configuration
 
-- Open the Comelit app
-- Scan for a new hub device (Or if it's already added to the app, check in 'Manage Devices' -> Comelit Hub -> Network Configuration -> ID)
-- Copy the serial (Hub MAC Address) (remove all symbols and hsrv prefix, i.e. "HSRV 00:25:29:17:2D:C2" -> "002529172DC2")
+This integration is configured through the Home Assistant UI:
 
-For more information, see the [Wiki](https://github.com/gicamm/homeassistant-comelit/wiki).
+1. Go to **Settings** > **Devices & Services** > **Add Integration**
+2. Search for "Comelit SimpleHome MQTT"
+3. Select your device type (Hub or Vedo)
+4. Enter connection details
 
-### Supported features
-- Lights
-- Shutters
-- Energy Production
-- Energy Consumption
-- Clima
-- Temperature/Humidity
-- Automation
-- Scenario
-- Alarm
+### Hub Configuration
+| Field | Description | Default |
+|-------|-------------|---------|
+| Host | Hub IP address | — |
+| Port | MQTT port | 1883 |
+| Serial | Hub serial number | — |
+| Username | Hub login username | — |
+| Password | Hub login password | — |
+| MQTT User | MQTT broker username | `hsrv-user` |
+| MQTT Password | MQTT broker password | — |
+| Client ID | MQTT client identifier | `homeassistant` |
+| Scan Interval | Status poll interval (seconds) | 5 |
 
-The integration also exports the alarm sensor as a presence detector. It allows presence-based lights, scenes, and so
-on.
+### Vedo Configuration
+| Field | Description | Default |
+|-------|-------------|---------|
+| Host | Vedo IP address | — |
+| Port | HTTP port | 80 |
+| Password | Vedo PIN code | — |
+| Scan Interval | Poll interval (seconds) | 5 |
+| Zone Sensors | Expose zone motion sensors | No |
 
-#### Comelit scenario
+## Migrating from v1.x
 
-The integration supports the comelit scenario. It exports the scenario as a scene. A scene can be useful for exporting
-some VIP features (such as opening the door) which, otherwise, cannot be fully reachable through the Hub.
+Version 2.0 is a complete rewrite. The domain has changed from `comelit` to `comelit_simplehome_mqtt` to avoid conflicts with the official Comelit integration.
 
-### Lovelace example
+**To migrate:**
+1. Remove the old integration configuration from `configuration.yaml`
+2. Restart Home Assistant
+3. Install v2.0 via HACS
+4. Configure via the UI (Settings > Devices & Services > Add Integration)
+5. Update any automations referencing old entity IDs
 
-Below is an example with lovelace:
+## Compatibility
 
-```yaml
-- type: entities
-  title: Test
-  entities:
+- **Home Assistant**: 2024.1.0+
+- **Comelit SimpleHome Hub**: Communicates via MQTT
+- **Comelit Vedo**: Communicates via HTTP
 
-# lights
-  - entity: light.comelit_light_garage
-    name: Garage
-  - entity: light.comelit_light_bathroom
-    name: Bathroom
+## Credits
 
-# power
-  - entity: sensor.comelit_power_prod_ftv
-    name: Production
-  - entity: sensor.comelit_power_cons
-    name: Consume
+Originally developed by [@gicamm](https://github.com/gicamm). Refactored to modern HA standards by [@optiluca](https://github.com/optiluca).
 
-    # door lock
-  - entity: scene.comelit_doorlock
-    name: Door lock
-    icon: mdi:key
+## License
 
-    # switch
-  - entity: switch.comelit_switch1
-    name: Switch1
-
-    # clima
-  - entity: climate.comelit_bathroom
-    name: Bathroom
-  - entity: climate.comelit_living
-    name: Living
-
-    # humidity
-  - entity: sensor.comelit_humidity_bathroom
-    name: Bathroom
-  - entity: sensor.comelit_humidity_living
-    name: Living
-
-    # temperature
-  - entity: sensor.comelit_temperature_bathroom
-    name: Bathroom
-  - entity: sensor.comelit_temperature_living
-    name: Living
-
-    # shutters
-  - entity: cover.comelit_living
-    name: Living
-  - entity: cover.comelit_kitchen_sx
-    name: Kitchen
-
-    # vedo Alarm
-  - entity: binary_sensor.comelit_vedo_garage
-    name: Garage
-  - entity: alarm_control_panel.comelit_vedo_garage
-    name: Garage
-
-```
+[MIT](LICENSE)
